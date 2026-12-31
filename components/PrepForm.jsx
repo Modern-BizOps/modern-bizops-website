@@ -145,6 +145,9 @@ function PrepFormInner() {
   useEffect(() => {
     const email = params.get("email") || "";
     const firstName = params.get("firstName") || "";
+    // Copies the URL values into form state the visitor can then edit, so this
+    // is a deliberate one-time sync rather than derived state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm((f) => ({ ...f, email, firstName }));
   }, [params]);
 
